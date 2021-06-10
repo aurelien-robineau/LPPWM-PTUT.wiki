@@ -1,0 +1,20 @@
+# API Documentation
+Latest version : 1.0  
+Last modified : 10/06/2021
+
+## App
+### App status 
+`GET` `/`  
+Get the current app status.  
+
+**Headers**  
+`None`  
+**Params**  
+`None`  
+**Response**  
+```js
+{
+    "version": "1.0", // The current API version.
+    "status": "live" // The current app status. Only 'live' is currently used.
+}
+```
