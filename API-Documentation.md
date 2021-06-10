@@ -1,9 +1,8 @@
-# API Documentation
 Latest version : 1.0  
 Last modified : 10/06/2021
 
-## App
-### App status 
+# App
+## App status 
 `GET` `/`  
 Get the current app status.  
 
