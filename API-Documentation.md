@@ -4,7 +4,7 @@ Last modified : 10/06/2021
 # App
 ## App status 
 `GET` `/`  
-Get the current app status.  
+Get the current app status. Will return a `404` error if server is down.
 
 **Headers**  
 `None`  
