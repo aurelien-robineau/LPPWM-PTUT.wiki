@@ -1,5 +1,5 @@
 Latest version : 1.0  
-Last modified : 10/06/2021
+Last modified : 11/06/2021
 
 * [Bad requests](https://github.com/aurelien-robineau/LPPWM-PTUT/wiki/API-Documentation#bad-requests)
 * [App](https://github.com/aurelien-robineau/LPPWM-PTUT/wiki/API-Documentation#app)
