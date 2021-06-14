@@ -5,8 +5,8 @@ Last modified : 11/06/2021
 * [App](https://github.com/aurelien-robineau/LPPWM-PTUT/wiki/API-Documentation#app)
     * [App status](https://github.com/aurelien-robineau/LPPWM-PTUT/wiki/API-Documentation#app-status)
 * [Authentication](https://github.com/aurelien-robineau/LPPWM-PTUT/wiki/API-Documentation#authentication)
-    * [Signin](https://github.com/aurelien-robineau/LPPWM-PTUT/wiki/API-Documentation#signin)
     * [Enedis authorization URL](https://github.com/aurelien-robineau/LPPWM-PTUT/wiki/API-Documentation#enedis-authorization-url)
+    * [Signin](https://github.com/aurelien-robineau/LPPWM-PTUT/wiki/API-Documentation#signin)
 
 # Bad requests
 All bad requests will return a `400` error with this format :  
