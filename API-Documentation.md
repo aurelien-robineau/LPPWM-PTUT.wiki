@@ -6,6 +6,7 @@ Last modified : 11/06/2021
     * [App status](https://github.com/aurelien-robineau/LPPWM-PTUT/wiki/API-Documentation#app-status)
 * [Authentication](https://github.com/aurelien-robineau/LPPWM-PTUT/wiki/API-Documentation#authentication)
     * [Signin](https://github.com/aurelien-robineau/LPPWM-PTUT/wiki/API-Documentation#signin)
+    * [Enedis authorization URL](https://github.com/aurelien-robineau/LPPWM-PTUT/wiki/API-Documentation#enedis-authorization-url)
 
 # Bad requests
 All bad requests will return a `400` error with this format :  
@@ -38,8 +39,26 @@ Get the current app status.
 ```
 
 # Authentication
+## Enedis authorization URL
+`POST` `/v1/auth/enedis-authorization-url`  
+Get the URL for Enedis customer authentication.
+
+**Headers**  
+`None`
+
+**Params**  
+`None`
+
+**Response**  
+`200` `Success`
+```js
+{
+    "url": "https://example.com" // The URL where to redirect the user for authentication
+}
+```
+
 ## Signin
-`POST` `/v1/signin`  
+`POST` `/v1/auth/signin`  
 Get a API access token for the user.
 
 **Headers**  
