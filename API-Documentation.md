@@ -9,11 +9,18 @@ Last modified : 11/06/2021
     * [Signin](https://github.com/aurelien-robineau/LPPWM-PTUT/wiki/API-Documentation#signin)
 
 # Bad requests
-All bad requests will return a `400` error with this format :  
+All bad requests will return a `400` error with one of these formats :  
 ```js
 {
     "statusCode": 400,
     "message": "Un message d'erreur", // An error message OR a list of error messages
+    "error": "Bad Request"
+}
+```
+```js
+{
+    "statusCode": 400,
+    "message": ["Un message d'erreur", "Un autre message d'erreur"], // An error message OR a list of error messages
     "error": "Bad Request"
 }
 ```
