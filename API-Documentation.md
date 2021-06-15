@@ -130,7 +130,7 @@ Create a new user from an Enedis authoziration code and return an API access tok
 # Users
 ## Fresh token
 `POST` `/v1/users/token`  
-Get an new API access token and refresh token for the user.
+Get a new API access token and refresh token for the user.
 
 **Headers**  
 * `Authorization` : `Bearer <token>` - The access token of the user.
