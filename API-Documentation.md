@@ -8,6 +8,8 @@ Last modified : 11/06/2021
     * [Enedis authorization URL](https://github.com/aurelien-robineau/LPPWM-PTUT/wiki/API-Documentation#enedis-authorization-url)
     * [Signin](https://github.com/aurelien-robineau/LPPWM-PTUT/wiki/API-Documentation#signin)
     * [Signup](https://github.com/aurelien-robineau/LPPWM-PTUT/wiki/API-Documentation#signup)
+* [Users](https://github.com/aurelien-robineau/LPPWM-PTUT/wiki/API-Documentation#users)
+    * [Fresh token](https://github.com/aurelien-robineau/LPPWM-PTUT/wiki/API-Documentation#fresh-token)
 
 # Bad requests
 All bad requests will return a `400` error with one of these formats :  
@@ -47,6 +49,11 @@ Get the current app status.
 ```
 
 # Authentication
+Authentication is based on Json Web Tokens (JWT). An access JWT grant allows to check the user identity on the server.  
+Access JWTs have a lifetime of 1 hour. When an access JWT expires, a new one can be fetch with a refresh JWT.  
+A refresh JWT can be used only once and expires after one year.  
+Access JWTs must be passed as the `Authorization` header of the request.
+
 ## Enedis authorization URL
 `POST` `/v1/auth/enedis-authorization-url`  
 Get the URL for Enedis customer authentication.  
@@ -68,7 +75,7 @@ When the user successfully consent to the usage of its data from this URL, he wi
 
 ## Signin
 `POST` `/v1/auth/signin`  
-Get a API access token for the user.
+Get an API access token and refresh token for the user.
 
 **Headers**  
 `None`
@@ -81,7 +88,8 @@ Get a API access token for the user.
 `200` `Success`
 ```js
 {
-    "token": "lYfGe3QiDZZR30xxsxBfqRC0DsMnDhBX" // The access token of the user
+    "token": "lYfGe3QiDZZR30xxsxBfqRC0DsMnDhBX", // The access token of the user
+    "refreshToken": "cUBOxV2DAh5ravgrxTm3QElz3KtBNi9s" // The refresh token of the user
 }
 ```
 `401` `Signin failed`
@@ -94,7 +102,7 @@ Get a API access token for the user.
 
 ## Signup
 `POST` `/v1/auth/signup`  
-Create a new user from an Enedis authoziration code and return a access token.
+Create a new user from an Enedis authoziration code and return an API access token and refresh token.
 
 **Headers**  
 `None`
@@ -107,7 +115,8 @@ Create a new user from an Enedis authoziration code and return a access token.
 `200` `Success`
 ```js
 {
-    "token": "lYfGe3QiDZZR30xxsxBfqRC0DsMnDhBX" // The access token of the user
+    "token": "lYfGe3QiDZZR30xxsxBfqRC0DsMnDhBX", // The access token of the user
+    "refreshToken": "cUBOxV2DAh5ravgrxTm3QElz3KtBNi9s" // The refresh token of the user
 }
 ```
 `400` `Wrong authorization code`
@@ -115,5 +124,32 @@ Create a new user from an Enedis authoziration code and return a access token.
 {
     "statusCode": 400,
     "message": "Le code d'autorisation Enedis n'existe pas, a expiré ou a déjà été utilisé"
+}
+```
+
+# Users
+## Fresh token
+`POST` `/v1/users/token`  
+Get an new API access token and refresh token for the user.
+
+**Headers**  
+* `Authorization` : `Bearer <token>` - The access token of the user.
+
+**Params**  
+* `refreshToken` - The user's refresh token.
+
+**Response**  
+`200` `Success`
+```js
+{
+    "token": "lYfGe3QiDZZR30xxsxBfqRC0DsMnDhBX", // A new access token for the user
+    "refreshToken": "cUBOxV2DAh5ravgrxTm3QElz3KtBNi9s" // A new refresh token for the user
+}
+```
+`400` `Wrong refresh token`
+```js
+{
+    "statusCode": 400,
+    "message": "Le jeton de rafraîchissement est invalide"
 }
 ```
