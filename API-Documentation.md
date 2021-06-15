@@ -13,7 +13,7 @@ All bad requests will return a `400` error with this format :
 ```js
 {
     "statusCode": 400,
-    "message": [], // A list of error messages
+    "message": "Un message d'erreur", // An error message OR a list of error messages
     "error": "Bad Request"
 }
 ```
