@@ -10,7 +10,10 @@ Last modified : 15/06/2021
     * [Signup](https://github.com/aurelien-robineau/LPPWM-PTUT/wiki/API-Documentation#signup)
 * [Users](https://github.com/aurelien-robineau/LPPWM-PTUT/wiki/API-Documentation#users)
     * [Fresh token](https://github.com/aurelien-robineau/LPPWM-PTUT/wiki/API-Documentation#fresh-token)
+* [User consumption](https://github.com/aurelien-robineau/LPPWM-PTUT/wiki/API-Documentation#user-consumption)
     * [User consumption of a day](https://github.com/aurelien-robineau/LPPWM-PTUT/wiki/API-Documentation#user-consumption-of-a-day)
+    * [User consumption of a week](https://github.com/aurelien-robineau/LPPWM-PTUT/wiki/API-Documentation#user-consumption-of-a-week)
+    * [User consumption of a month](https://github.com/aurelien-robineau/LPPWM-PTUT/wiki/API-Documentation#user-consumption-of-a-month)
 
 # Bad requests
 All bad requests will return a `400` error with one of these formats :  
@@ -154,11 +157,10 @@ Get a new API access token and refresh token for the user.
     "message": "Le jeton de rafraîchissement est invalide"
 }
 ```
-
+# User consumption
 ## User consumption of a day
-`POST` `/v1/users/consumption/day`  
-Get the user's consumption for a specific day by steps of 30 minutes.  
-The value returned in Watt is the consumption of the 30 minutes preceding the date.
+`POST` `/v1/user-consumptions/day`  
+Get the user's consumption for a specific day.
 
 **Headers**  
 * `Authorization` : `Bearer <userToken>`
@@ -170,23 +172,72 @@ The value returned in Watt is the consumption of the 30 minutes preceding the da
 **Response**  
 `200` `Success`
 ```js
-[
-    {
-        "id": 1,
-        "date": "2021-06-14T22:00:00.000Z",
-        "valueWatt": 1405
-    },
-    {
-        "id": 2,
-        "date": "2021-06-14T22:30:00.000Z",
-        "valueWatt": 1402
-    },
-]
+{
+    "valueWatt": 12658,
+    "date": "2021-04-29T22:00:00.000Z",
+    "type": "DAY"
+}
 ```
 `400` `Wrong date`
 ```js
 {
     "statusCode": 400,
-    "message": "Pas de données pour le jour demandé"
+    "message": "Pas de données disponibles pour la période demandée"
+}
+```
+
+## User consumption of a week
+`POST` `/v1/user-consumptions/week`  
+Get the user's consumption for a specific week.
+
+**Headers**  
+* `Authorization` : `Bearer <userToken>`
+
+**Params**  
+* `usagePointId` - The id of the usage point to load the consumption from.
+* `date` - A date of the week to load the consumption for. Must be in ISO format.
+
+**Response**  
+`200` `Success`
+```js
+{
+    "valueWatt": 125658,
+    "date": "2021-04-29T22:00:00.000Z",
+    "type": "WEEK"
+}
+```
+`400` `Wrong date`
+```js
+{
+    "statusCode": 400,
+    "message": "Pas de données disponibles pour la période demandée"
+}
+```
+
+## User consumption of a month
+`POST` `/v1/user-consumptions/month`  
+Get the user's consumption for a specific month.
+
+**Headers**  
+* `Authorization` : `Bearer <userToken>`
+
+**Params**  
+* `usagePointId` - The id of the usage point to load the consumption from.
+* `date` - A date of the month to load the consumption for. Must be in ISO format.
+
+**Response**  
+`200` `Success`
+```js
+{
+    "valueWatt": 789642,
+    "date": "2021-04-29T22:00:00.000Z",
+    "type": "MONTH"
+}
+```
+`400` `Wrong date`
+```js
+{
+    "statusCode": 400,
+    "message": "Pas de données disponibles pour la période demandée"
 }
 ```
