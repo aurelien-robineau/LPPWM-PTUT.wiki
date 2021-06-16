@@ -10,6 +10,7 @@ Last modified : 15/06/2021
     * [Signup](https://github.com/aurelien-robineau/LPPWM-PTUT/wiki/API-Documentation#signup)
 * [Users](https://github.com/aurelien-robineau/LPPWM-PTUT/wiki/API-Documentation#users)
     * [Fresh token](https://github.com/aurelien-robineau/LPPWM-PTUT/wiki/API-Documentation#fresh-token)
+    * [User consumption of a day](https://github.com/aurelien-robineau/LPPWM-PTUT/wiki/API-Documentation#user-consumption-of-a-day)
 
 # Bad requests
 All bad requests will return a `400` error with one of these formats :  
@@ -151,5 +152,40 @@ Get a new API access token and refresh token for the user.
 {
     "statusCode": 400,
     "message": "Le jeton de rafraîchissement est invalide"
+}
+```
+
+## User consumption of a day
+`POST` `/v1/users/consumption/day`  
+Get the user's consumption for a specific day by steps of 30 minutes.
+
+**Headers**  
+* `Authorization` : `Bearer <userToken>`
+
+**Params**  
+* `usagePointId` - The id of the usage point to load the consumption from.
+* `date` - The date of the day to load the consumption for. Must be in ISO format.
+
+**Response**  
+`200` `Success`
+```js
+[
+    {
+        "id": 1,
+        "date": "2021-06-14T22:00:00.000Z",
+        "valueWatt": 1405
+    },
+    {
+        "id": 2,
+        "date": "2021-06-14T22:30:00.000Z",
+        "valueWatt": 1402
+    },
+]
+```
+`400` `Wrong date`
+```js
+{
+    "statusCode": 400,
+    "message": "Pas de données pour le jour demandé"
 }
 ```
