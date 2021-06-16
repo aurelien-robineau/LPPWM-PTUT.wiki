@@ -157,7 +157,8 @@ Get a new API access token and refresh token for the user.
 
 ## User consumption of a day
 `POST` `/v1/users/consumption/day`  
-Get the user's consumption for a specific day by steps of 30 minutes.
+Get the user's consumption for a specific day by steps of 30 minutes.  
+The value returned in Watt is the consumption of the 30 minutes preceding the date.
 
 **Headers**  
 * `Authorization` : `Bearer <userToken>`
