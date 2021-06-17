@@ -173,9 +173,17 @@ Get the user's consumption for a specific day.
 `200` `Success`
 ```js
 {
-    "valueWatt": 12658,
-    "date": "2021-04-29T22:00:00.000Z",
-    "type": "DAY"
+    usagePointId: 12345678912345, // The usage point id of the consumption
+    days: [ // All the days loaded (always one for the 'DAY' data range)
+        {
+            "id": 25
+            "valueWatt": 12658, // The total consumption for this day
+            "date": "2021-04-29" // The date of the day
+        }
+    ],
+    totalValueWatt: 12658, // The total consumption for this day
+    date: "2021-04-29", // The date of the day
+    type: "DAY" // The data range
 }
 ```
 `400` `Wrong date`
@@ -201,9 +209,23 @@ Get the user's consumption for a specific week.
 `200` `Success`
 ```js
 {
-    "valueWatt": 125658,
-    "date": "2021-04-29T22:00:00.000Z",
-    "type": "WEEK"
+    usagePointId: 12345678912345, // The usage point id of the consumption
+    days: [ // All the days of the week data
+        {
+            "id": 25
+            "valueWatt": 12658, // The total consumption for this day
+            "date": "2021-04-07" // The date of the day
+        },
+        {
+            "id": 26
+            "valueWatt": 26478, // The total consumption for this day
+            "date": "2021-04-08" // The date of the day
+        }
+        // ...
+    ],
+    totalValueWatt: 103521, // The total consumption for this week
+    date: "2021-04-13", // The last date of the week loaded
+    type: "WEEK" // The data range
 }
 ```
 `400` `Wrong date`
@@ -229,9 +251,23 @@ Get the user's consumption for a specific month.
 `200` `Success`
 ```js
 {
-    "valueWatt": 789642,
-    "date": "2021-04-29T22:00:00.000Z",
-    "type": "MONTH"
+    usagePointId: 12345678912345, // The usage point id of the consumption
+    days: [ // All the days of the month data
+        {
+            "id": 25
+            "valueWatt": 12658, // The total consumption for this day
+            "date": "2021-04-01" // The date of the day
+        },
+        {
+            "id": 26
+            "valueWatt": 26478, // The total consumption for this day
+            "date": "2021-04-02" // The date of the day
+        }
+        // ...
+    ],
+    totalValueWatt: 751367, // The total consumption for this month
+    date: "2021-04-30, // The last date of the month loaded
+    type: "MONTH" // The data range
 }
 ```
 `400` `Wrong date`
